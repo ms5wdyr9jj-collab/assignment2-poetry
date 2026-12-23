@@ -1,0 +1,10 @@
+digraph Classes {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.6", ranksep="1.0"];
+  node [shape=record, fontname="Helvetica", fontsize=10, style="filled", fillcolor="#f6f8fa", color="#52606d"];
+  edge [fontname="Helvetica", fontsize=9, color="#52606d"];
+  Artist [label="{Artist|- name: String\l- genre: String\l- debutYear: int\l|+ Artist(name: String, genre: String, debutYear: int)\l+ getName(): String\l+ getGenre(): String\l+ getDebutYear(): int\l+ isActiveIn(year: int): boolean\l+ toString(): String\l}"];
+  Song [label="{Song|- title: String\l- artist: Artist\l- seconds: int\l- plays: int\l- likes: int\l|+ Song(title: String, artist: Artist, seconds: int)\l+ getTitle(): String\l+ getArtist(): Artist\l+ getSeconds(): int\l+ getPlays(): int\l+ getLikes(): int\l+ play(): void\l+ like(): boolean\l+ likeRate(): double\l+ duration(): String\l+ toString(): String\l}"];
+  Playlist [label="{Playlist|- name: String\l- songs: Song[]\l- count: int\l|+ Playlist(name: String, capacity: int)\l+ getName(): String\l+ getCount(): int\l+ getCapacity(): int\l+ add(s: Song): boolean\l+ get(index: int): Song\l+ remove(index: int): Song\l+ moveUp(index: int): boolean\l+ playAll(): void\l+ totalSeconds(): int\l+ mostPlayed(): Song\l+ getSongs(): Song[]\l+ toString(): String\l+ printReport(): void\l}"];
+  Playlist -> Song [dir=none, arrowtail=odiamond, arrowhead=none, taillabel="0..*", headlabel="0..*", label=" aggregation "];
+  Song -> Artist [dir=none, arrowtail=none, arrowhead=none, taillabel="0..*", headlabel="1", label=" association "];
+}
