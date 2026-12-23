@@ -29,6 +29,3 @@ java -cp out LabTests
 
 The link between `Playlist` and `Song` is aggregation because a song can exist without a playlist and can be shared by multiple playlists. One bug I guarded against was forgetting to clear the last occupied array slot after removing a song; the remove method now shifts entries left and sets the freed slot to `null`.
 
-## AI use
-
-ChatGPT was used to draft and review the Java implementation, tests, and README. AI code completion in the IDE should be turned off as required by the assignment.
